@@ -1,5 +1,6 @@
 %{
     #include<stdio.h>
+    #include "parser.tab.h"
 %}
 
 %%
@@ -33,7 +34,6 @@
 "="           {return ASSIGN;}
 
 
-
 /* symbols */
 "("          {return LEFT_PAREN;}
 ")"          {return RIGHT_PAREN;}
@@ -42,8 +42,8 @@
 
 
 /* nubers & identifiers */
-[0-9]+          { yylval.ival = atoi(yytext); return NUMBER; }
-[a-zA-Z_][a-zA-Z0-9_]*  { yylval.sval = strdup(yytext); return IDENTIFIER; }
+[0-9]+          { yylval.number = atoi(yytext); return NUMBER; }
+[a-zA-Z_][a-zA-Z0-9_]*  { yylval.name = strdup(yytext); return IDENTIFIER; }
 
 .               { printf("Unknown character: %s\n", yytext); }
 
