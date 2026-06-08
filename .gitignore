@@ -4,3 +4,4 @@ parser.tab.h
 lex.yy.c
 *.o
 shiftc
+NOTES.md

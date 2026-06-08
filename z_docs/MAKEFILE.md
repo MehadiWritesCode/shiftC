@@ -1,91 +1,110 @@
-# Makefile — Theory & Notes
+# Makefile — Notes
 
 ## What is a Makefile?
-A Makefile is a build automation file.
-Instead of typing 10 commands every time,
-you just type "make" and everything builds automatically.
+A build automation file.
+Instead of typing many commands every time, just type "make".
 
 ```
-Without Makefile              With Makefile
-────────────────────────────────────────────
-flex src/lexer.l              make
+Without Makefile        With Makefile
+────────────────────────────────────
+flex src/lexer.l        make
 bison -d src/parser.y
 gcc -c lex.yy.c
 gcc -c parser.tab.c
 gcc -c src/ast.c
-gcc -c src/main.c
 gcc lex.yy.o ... -o shiftc
 ```
 
 ---
 
-## Makefile Structure
+## Structure
 
 ```makefile
-VARIABLE = value
+VARIABLE = value     <- store a reusable value
 
-target: dependencies
-	command
+target: dependencies <- when this needs to be built
+	command          <- run this command (must be TAB!)
 ```
-
-> IMPORTANT: commands must use TAB, not spaces!
 
 ---
 
-## ShiftC Makefile Explained
+## ShiftC Makefile — Line by Line
 
 ```makefile
-CC = gcc          # compiler to use
-FLEX = flex       # flex tool
-BISON = bison     # bison tool
-TARGET = shiftc   # final binary name
+CC = gcc
 ```
+Store "gcc" in CC. Use $(CC) anywhere to mean gcc.
 
-### all target
+```makefile
+FLEX = flex
+```
+Store "flex" in FLEX. Use $(FLEX) to run flex.
+
+```makefile
+BISON = bison
+```
+Store "bison" in BISON. Use $(BISON) to run bison.
+
+```makefile
+TARGET = shiftc
+```
+The name of the final compiler binary we are building.
+
+---
+
+## Targets
+
+### all
 ```makefile
 all: $(TARGET)
 ```
-- Default target, runs when you type "make"
-- Builds the final binary
+Default target. Runs when you type "make".
+Tells make: to build "all", build the TARGET first.
 
-### shiftc target
+### shiftc (final binary)
 ```makefile
-$(TARGET): lex.yy.c parser.tab.c src/ast.c ...
-	$(CC) -o $(TARGET) lex.yy.c parser.tab.c ...
+$(TARGET): src/lex.yy.c src/parser.tab.c src/ast.c ...
+	$(CC) -o $(TARGET) src/lex.yy.c src/parser.tab.c ...
 ```
-- Depends on all .c files
-- Links everything into final binary
+Depends on all .c files.
+When all .c files are ready, GCC links them into one binary called shiftc.
+-o means "output file name".
+-lfl links the Flex library.
 
-### lex.yy.c target
+### lex.yy.c
 ```makefile
-lex.yy.c: src/lexer.l
-	$(FLEX) src/lexer.l
+src/lex.yy.c: src/lexer.l src/parser.tab.h
+	$(FLEX) -o src/lex.yy.c src/lexer.l
 ```
-- Runs flex on lexer.l
-- Generates lex.yy.c automatically
+Depends on lexer.l and parser.tab.h.
+Runs Flex on lexer.l and saves output to src/lex.yy.c.
+-o means save the output here.
 
-### parser.tab.c target
+### parser.tab.c and parser.tab.h
 ```makefile
-parser.tab.c: src/parser.y
-	$(BISON) -d src/parser.y
+src/parser.tab.c src/parser.tab.h: src/parser.y
+	$(BISON) -d -o src/parser.tab.c src/parser.y
 ```
-- Runs bison on parser.y
-- Generates parser.tab.c and parser.tab.h
+Depends on parser.y.
+Runs Bison on parser.y.
+-d means also generate the .h file.
+-o means save parser.tab.c here.
 
-### clean target
+### clean
 ```makefile
 clean:
-	rm -f lex.yy.c parser.tab.c parser.tab.h *.o $(TARGET)
+	rm -f src/lex.yy.c src/parser.tab.c src/parser.tab.h src/*.o $(TARGET)
 ```
-- Deletes all generated files
-- Use when you want a fresh build
+Deletes all generated files.
+Use when you want a fresh build.
+-f means force delete, no error if file does not exist.
 
-### run target
+### run
 ```makefile
 run: $(TARGET)
 	./$(TARGET) tests/hello.sc
 ```
-- Builds and runs the compiler on hello.sc
+Builds the project then runs the compiler on hello.sc.
 
 ---
 
@@ -93,7 +112,7 @@ run: $(TARGET)
 
 ```bash
 make          ->  build everything
-make clean    ->  delete generated files
+make clean    ->  delete all generated files
 make run      ->  build and run on hello.sc
 ```
 
@@ -104,44 +123,32 @@ make run      ->  build and run on hello.sc
 ```
 make
   |
-  |-> flex src/lexer.l        ->  lex.yy.c
-  |-> bison -d src/parser.y   ->  parser.tab.c
-  |                               parser.tab.h
-  |-> gcc compile all .c files -> *.o files
-  |-> gcc link all *.o files   -> shiftc
-  
-./shiftc tests/hello.sc
+  |-> bison  ->  src/parser.tab.c + src/parser.tab.h
+  |-> flex   ->  src/lex.yy.c
+  |-> gcc    ->  compile all .c files
+  |-> gcc    ->  link everything -> shiftc binary
 ```
 
 ---
 
-## Variables in Makefile
+## TAB Rule
 
-```makefile
-$(CC)      ->  expands to "gcc"
-$(FLEX)    ->  expands to "flex"
-$(BISON)   ->  expands to "bison"
-$(TARGET)  ->  expands to "shiftc"
 ```
+TAB   ->  correct   (Makefile works)
+Space ->  WRONG     (Makefile breaks!)
+```
+
+Every command line inside a target MUST start with TAB, not spaces.
 
 ---
 
 ## Common Errors
 
 ```
-Error                          Fix
-────────────────────────────────────────────────
-missing separator              use TAB not spaces
-No rule to make target         check file path
-undefined reference            check all .c files listed
-lex.yy.c not found             run flex first or run make
-```
-
----
-
-## Important Rule
-
-```
-TAB   ->  correct   (Makefile works)
-Space ->  wrong     (Makefile breaks!)
+Error                     Fix
+──────────────────────────────────────────
+missing separator         use TAB not spaces
+No rule to make target    check file path is correct
+undefined reference       check all .c files are listed
+lex.yy.c not found        run make clean then make again
 ```

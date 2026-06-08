@@ -5,17 +5,17 @@ TARGET = shiftc
 
 all: $(TARGET)
 
-$(TARGET): lex.yy.c parser.tab.c src/ast.c src/ir.c src/mutate.c src/codegen.c src/main.c
-	$(CC) -o $(TARGET) lex.yy.c parser.tab.c src/ast.c src/ir.c src/mutate.c src/codegen.c src/main.c -lfl
+$(TARGET): src/lex.yy.c src/parser.tab.c src/ast.c src/ir.c src/mutate.c src/codegen.c src/main.c
+	$(CC) -o $(TARGET) src/lex.yy.c src/parser.tab.c src/ast.c src/ir.c src/mutate.c src/codegen.c src/main.c -lfl
 
-lex.yy.c: src/lexer.l
-	$(FLEX) src/lexer.l
+src/lex.yy.c: src/lexer.l src/parser.tab.h
+	$(FLEX) -o src/lex.yy.c src/lexer.l
 
-parser.tab.c: src/parser.y
-	$(BISON) -d src/parser.y
+src/parser.tab.c src/parser.tab.h: src/parser.y
+	$(BISON) -d -o src/parser.tab.c src/parser.y
 
 clean:
-	rm -f lex.yy.c parser.tab.c parser.tab.h *.o $(TARGET)
+	rm -f src/lex.yy.c src/parser.tab.c src/parser.tab.h src/*.o $(TARGET)
 
 run: $(TARGET)
 	./$(TARGET) tests/hello.sc
