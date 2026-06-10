@@ -1,4 +1,4 @@
-#include<stdion.h>
+#include<stdio.h>
 
 extern int yyparse(); /* Parser start function, defined in parser.tab.c by Bison */
 extern FILE *yyin; /* Lexer input file variable, defined in lex.yy.c by Flex */
@@ -10,7 +10,7 @@ int main(
     
     yyin = fopen (argv[1],"r");
     yyparse();
-    fclose(yyin)
+    fclose(yyin);
 
     return 0;
 }
