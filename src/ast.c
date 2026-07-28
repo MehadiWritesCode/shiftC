@@ -1,0 +1,136 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "ast.h"
+
+static ASTNode *new_node(NODEType type){
+    ASTNode *node = malloc(sizeof(ASTNode));
+    if(!node){
+        fprintf(stderr,"AST Error: memory allocation failed\n");
+        exit(1);
+    }
+    node->type = type;
+    return node;
+}
+
+ASTNode create_number_node(int value){
+    ASTNode node = new_node(NODE_NUMBER);
+    node-> data.number.value = value;
+    return node;
+}
+
+ASTNode create_identifier_node(char *name){
+    ASTNode *node = new_node(NODE_IDENTIFIER);
+    node -> data.identifier.name = strdup(name);
+    return node;
+}
+
+ASTNode create_binop_node(BinOpType op, ASTNode *left, ASTNode *right){
+    ASTNode *node = new_node(NODE_BINOP);
+    node->data.binop.op = op;
+    node->data.binop.left = left;
+    node->data.binop.right = right;
+    return node;
+}
+
+ASTNode *create_assign_node(char *name, ASTNode *expr) {
+    ASTNode *node = new_node(NODE_ASSIGN);
+    node->data.assign.name = strdup(name);
+    node->data.assign.expr = expr;
+    return node;
+}
+
+ASTNode *create_print_node(char *name) {
+    ASTNode *node = new_node(NODE_PRINT);
+    node->data.print.name = strdup(name);
+    return node;
+}
+
+ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body) {
+    ASTNode *node = new_node(NODE_IF);
+    node->data.if_stmt.cond = cond;
+    node->data.if_stmt.then_body = then_body;
+    node->data.if_stmt.else_body = else_body;
+    return node;
+}
+
+ASTNode *create_while_node(ASTNode *cond, ASTNode *body) {
+    ASTNode *node = new_node(NODE_WHILE);
+    node->data.while_stmt.cond = cond;
+    node->data.while_stmt.body = body;
+    return node;
+}
+
+ASTNode *create_statement_list(ASTNode *statement, ASTNode *next) {
+    ASTNode *node = new_node(NODE_STATEMENT_LIST);
+    node->data.statement_list.statement = statement;
+    node->data.statement_list.next = next;
+    return node;
+}
+
+static void print_indent(int indent){
+    if(!node){
+        return;
+    }
+
+    switch(node -> type){
+        
+        case NODE_NUMBER:
+        print_indent(indent);
+        printf("Number: %d\n", node->data.number.value);
+        break;
+
+        case NODE_IDENTIFIER:
+            print_indent(indent);
+            printf("Identifier: %s\n", node->data.identifier.name);
+            break;
+
+        case NODE_BINOP:
+            print_indent(indent);
+            printf("BinOp:\n");
+            print_ast(node->data.binop.left, indent + 1);
+            print_indent(indent + 1);
+            printf("op: %d\n", node->data.binop.op);
+            print_ast(node->data.binop.right, indent + 1);
+            break;
+
+        case NODE_ASSIGN:
+            print_indent(indent);
+            printf("Assign: %s =\n", node->data.assign.name);
+            print_ast(node->data.assign.expr, indent + 1);
+            break;
+
+        case NODE_PRINT:
+            print_indent(indent);
+            printf("Print: %s\n", node->data.print.name);
+            break;
+
+        case NODE_IF:
+            print_indent(indent);
+            printf("If:\n");
+            print_ast(node->data.if_stmt.cond, indent + 1);
+            print_indent(indent);
+            printf("Then:\n");
+            print_ast(node->data.if_stmt.then_body, indent + 1);
+            if (node->data.if_stmt.else_body) {
+                print_indent(indent);
+                printf("Else:\n");
+                print_ast(node->data.if_stmt.else_body, indent + 1);
+            }
+            break;
+
+        case NODE_WHILE:
+            print_indent(indent);
+            printf("While:\n");
+            print_ast(node->data.while_stmt.cond, indent + 1);
+            print_indent(indent);
+            printf("Body:\n");
+            print_ast(node->data.while_stmt.body, indent + 1);
+            break;
+
+        case NODE_STATEMENT_LIST:
+            print_ast(node->data.statement_list.statement, indent);
+            print_ast(node->data.statement_list.next, indent);
+            break;
+    }
+}
