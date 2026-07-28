@@ -1,3 +1,4 @@
+// src/parser.y
 %{
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,8 +40,11 @@ statement_list:
 ; 
 
 statement:
-  SET IDENTIFIER ASSIGN expr
+    SET IDENTIFIER ASSIGN expr
   | PRINT IDENTIFIER
+  | IF LEFT_PAREN expr RIGHT_PAREN LEFT_BRACE statement_list RIGHT_BRACE
+  | IF LEFT_PAREN expr RIGHT_PAREN LEFT_BRACE statement_list RIGHT_BRACE ELSE LEFT_BRACE statement_list RIGHT_BRACE
+  | WHILE LEFT_PAREN expr RIGHT_PAREN LEFT_BRACE statement_list RIGHT_BRACE
 ;
 
 expr:

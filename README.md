@@ -60,5 +60,4 @@ Lexer → Parser → AST → IR → Mutate → CodeGen
 ## Author
 
 Name    : Mehadi
-Project : Compiler Design Lab
-Semester: [তোমার semester]
+Project : shiftC

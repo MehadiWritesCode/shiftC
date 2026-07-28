@@ -1,10 +1,7 @@
-set x = 10
-set y = 5
+set x =10
+set y = 10 
 
-if (x > y) {
-    print x
+if (x > y){
+print x 
 }
-while (y > 0) {
-    print y
-    set y = y - 1
-}
+else{ print y}
