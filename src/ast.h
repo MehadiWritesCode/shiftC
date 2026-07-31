@@ -23,6 +23,7 @@ typedef enum{
     OP_LESS,
     OP_GREATER_EQUAL,
     OP_LESS_EQUAL
+    
 }BinOpType;
 
 

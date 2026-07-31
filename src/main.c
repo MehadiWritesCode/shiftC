@@ -1,6 +1,7 @@
 // src/main.c
 #include<stdio.h>
 #include "ast.h" 
+#include "ir.h"
 
 extern int yyparse(); /* Parser start function, defined in parser.tab.c by Bison */
 extern FILE *yyin; /* Lexer input file variable, defined in lex.yy.c by Flex */
@@ -27,8 +28,12 @@ int main(
 
     if (result == 0) {
         printf("Parsing completed successfully.\n");
+
         printf("\n=== AST Tree ===\n");
-        print_ast(root, 0); 
+        print_ast(root, 0);
+        
+        printf("\n=== Program Output ===\n");
+        interpret(root);
 
     } else {
         printf("Parsing failed.\n");

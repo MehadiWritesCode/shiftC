@@ -15,10 +15,150 @@ Symbol *symbols = NULL;
 int symbol_count = 0;
 int symbol_capacity = 10;
 
-void int symbol_table(){
+void init_symbol_table(){
     symbols = malloc(sizeof(Symbol) * symbol_capacity);
     if (!symbols) {
         fprintf(stderr, "Error: memory allocation failed\n");
         exit(1);
     }
+}
+
+int get_variable(char *name){
+    for (int i = 0 ; i < symbol_count ;i++){
+        if (strcmp(symbols[i].name, name) == 0) {
+            return symbols[i].value;
+        }
+    }
+    fprintf(stderr, "Error: variable '%s' not found\n", name);
+    exit(1);
+
+}
+
+void set_variable(char *name, int value){
+    for (int i = 0; i < symbol_count; i++) {
+        if (strcmp(symbols[i].name, name) == 0) {
+            symbols[i].value = value;
+            return;
+        }
+    }
+
+    if(symbol_count > symbol_capacity){
+        symbol_capacity *=2;
+        symbols = realloc(symbols, sizeof(Symbol) * symbol_capacity);
+        if(!symbols){
+            fprintf(stderr, "Error: memory reallocation failed\n");
+            exit(1);
+        }
+    }
+
+    symbols[symbol_count].name = strdup(name);
+    symbols[symbol_count].value = value;
+    symbol_count++;
+}
+
+int eval_expr(ASTNode *node){
+    if(!node) return 0;
+
+    switch(node -> type){
+
+        case NODE_NUMBER: return node -> data.number.value;
+        case NODE_IDENTIFIER: return get_variable(node -> data.identifier.name);
+        case NODE_BINOP:{
+
+            int left = eval_expr(node->data.binop.left);
+            int right = eval_expr(node->data.binop.right);
+
+            switch (node->data.binop.op){
+
+                case OP_PLUS: return left + right;
+                case OP_MINUS: return left - right;
+                case OP_MUL: return left * right;
+
+                case OP_DIV:
+                  if(right == 0 ){
+                    fprintf(stderr, "Error: division by zero\n");
+                    exit(1);
+                  }
+
+                  return left/right;
+
+                case OP_EQUAL: return left == right;
+                case OP_GREATER: return left > right;
+                case OP_LESS: return left < right;
+                case OP_GREATER_EQUAL: return left >= right;
+                case OP_LESS_EQUAL: return left <= right;
+                default: return 0;
+            }
+        }
+
+        default: return 0;
+    }
+    
+}
+
+void execute_statement(ASTNode *node);
+void execute_statement_list(ASTNode *node);
+
+void execute_statement(ASTNode *node){
+     
+    if (!node) return;
+
+    switch(node -> type){
+
+        case NODE_ASSIGN: {
+
+            int value = eval_expr(node -> data.assign.expr);
+            set_variable(node -> data.assign.name ,value);
+            break;
+        }
+
+        case NODE_PRINT: {
+
+            int value = get_variable( node -> data.print.name);
+            printf("%d",value);
+            break;
+        }
+
+        case NODE_IF:{
+
+            int cond = eval_expr(node->data.if_stmt.cond);
+            if (cond) {
+                execute_statement_list(node->data.if_stmt.then_body);
+            } else if (node->data.if_stmt.else_body) {
+                execute_statement_list(node->data.if_stmt.else_body);
+            }
+            break;
+        }
+
+        case NODE_WHILE:{
+
+            while (eval_expr(node->data.while_stmt.cond)) {
+                execute_statement_list(node->data.while_stmt.body);
+            }
+            break;
+        }
+
+        default: break;
+
+    }
+}
+
+
+void execute_statement_list(ASTNode *node){
+
+    if(!node) return;
+
+    if(node -> type == NODE_STATEMENT_LIST){
+        execute_statement(node->data.statement_list.statement);
+        execute_statement_list(node->data.statement_list.next);
+    }else{
+        execute_statement(node);
+    }
+}
+
+
+void interpret(ASTNode *root){
+     init_symbol_table();
+     if(!root) return;
+     execute_statement_list(root);
 }
