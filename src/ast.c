@@ -3,7 +3,7 @@
 #include <string.h>
 #include "ast.h"
 
-static ASTNode *new_node(NODEType type){
+static ASTNode *new_node(NodeType type){
     ASTNode *node = malloc(sizeof(ASTNode));
     if(!node){
         fprintf(stderr,"AST Error: memory allocation failed\n");
@@ -13,19 +13,19 @@ static ASTNode *new_node(NODEType type){
     return node;
 }
 
-ASTNode create_number_node(int value){
-    ASTNode node = new_node(NODE_NUMBER);
+ASTNode *create_number_node(int value){
+    ASTNode *node = new_node(NODE_NUMBER);
     node-> data.number.value = value;
     return node;
 }
 
-ASTNode create_identifier_node(char *name){
+ASTNode *create_identifier_node(char *name){
     ASTNode *node = new_node(NODE_IDENTIFIER);
     node -> data.identifier.name = strdup(name);
     return node;
 }
 
-ASTNode create_binop_node(BinOpType op, ASTNode *left, ASTNode *right){
+ASTNode *create_binop_node(BinOpType op, ASTNode *left, ASTNode *right){
     ASTNode *node = new_node(NODE_BINOP);
     node->data.binop.op = op;
     node->data.binop.left = left;
@@ -68,7 +68,11 @@ ASTNode *create_statement_list(ASTNode *statement, ASTNode *next) {
     return node;
 }
 
-static void print_indent(int indent){
+static void print_indent(int indent) {
+    for (int i = 0; i < indent; i++) printf("  ");
+}
+
+void print_ast(ASTNode *node, int indent){
     if(!node){
         return;
     }

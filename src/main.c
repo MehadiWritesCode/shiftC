@@ -1,8 +1,10 @@
 // src/main.c
 #include<stdio.h>
+#include "ast.h" 
 
 extern int yyparse(); /* Parser start function, defined in parser.tab.c by Bison */
 extern FILE *yyin; /* Lexer input file variable, defined in lex.yy.c by Flex */
+extern ASTNode *root;
 
 int main(
     int argc,      /* total number of arguments passed from terminal */
@@ -25,6 +27,9 @@ int main(
 
     if (result == 0) {
         printf("Parsing completed successfully.\n");
+        printf("\n=== AST Tree ===\n");
+        print_ast(root, 0); 
+
     } else {
         printf("Parsing failed.\n");
     }

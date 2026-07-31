@@ -9,7 +9,7 @@ typedef enum {
     NODE_PRINT,
     NODE_IF,
     NODE_WHILE,
-    NODE_ASSIGN_LIST,
+    NODE_STATEMENT_LIST,
 
 }NodeType;
 
@@ -62,7 +62,7 @@ struct ASTNode{
 
          /* NODE_IF: if (cond) { then_body } else { else_body } */
          struct{
-            ASTNode cond;
+            ASTNode *cond;
             ASTNode *then_body;
             ASTNode *else_body;
          }if_stmt;
@@ -95,3 +95,4 @@ ASTNode *create_statement_list(ASTNode *statement, ASTNode *next);
 
 // PRINT AST TREE
 void print_ast(ASTNode *node, int indent);
+#endif
