@@ -68,6 +68,18 @@ ASTNode *create_statement_list(ASTNode *statement, ASTNode *next) {
     return node;
 }
 
+ASTNode *create_string_node(char *value) {
+    ASTNode *node = new_node(NODE_STRING);
+    node -> data.string.value = strdup(value);
+    return node;
+}
+
+ASTNode *create_print_expr_node(ASTNode *expr) {
+    ASTNode *node = new_node(NODE_PRINT_EXPR);
+    node -> data.print_expr.expr = expr;
+    return node;
+}
+
 static void print_indent(int indent) {
     for (int i = 0; i < indent; i++) printf("  ");
 }
@@ -135,6 +147,17 @@ void print_ast(ASTNode *node, int indent){
         case NODE_STATEMENT_LIST:
             print_ast(node->data.statement_list.statement, indent);
             print_ast(node->data.statement_list.next, indent);
+            break;
+
+        case NODE_STRING:
+            print_indent(indent);
+            printf("String: \"%s\"\n", node->data.string.value);
+            break;
+
+        case NODE_PRINT_EXPR:
+            print_indent(indent);
+            printf("PrintExpr:\n");
+            print_ast(node->data.print_expr.expr, indent + 1);
             break;
     }
 }

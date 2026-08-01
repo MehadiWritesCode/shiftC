@@ -7,7 +7,8 @@
 %%
 
 [ \t\r\n]+    { /* skip whitespace */} 
-
+"//"[^\n]*     { /* skip single-line comment */ }
+"/*"[^*]*"*/"  { /* skip multi-line comment */ }
 
 
 "set"         {return SET;}
@@ -38,6 +39,7 @@
 "{"          {return LEFT_BRACE;}
 "}"          {return RIGHT_BRACE;}
 
+\"[^\"]*\"    { yylval.name = strdup(yytext); return STRING; } 
 
 [0-9]+          { yylval.number = atoi(yytext); return NUMBER; }
 [a-zA-Z_][a-zA-Z0-9_]*  { yylval.name = strdup(yytext); return IDENTIFIER; }

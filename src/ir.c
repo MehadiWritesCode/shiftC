@@ -42,7 +42,7 @@ void set_variable(char *name, int value){
         }
     }
 
-    if(symbol_count > symbol_capacity){
+    if(symbol_count >= symbol_capacity){
         symbol_capacity *=2;
         symbols = realloc(symbols, sizeof(Symbol) * symbol_capacity);
         if(!symbols){
@@ -62,6 +62,7 @@ int eval_expr(ASTNode *node){
     switch(node -> type){
 
         case NODE_NUMBER: return node -> data.number.value;
+        case NODE_STRING: return 0;
         case NODE_IDENTIFIER: return get_variable(node -> data.identifier.name);
         case NODE_BINOP:{
 
@@ -115,7 +116,21 @@ void execute_statement(ASTNode *node){
         case NODE_PRINT: {
 
             int value = get_variable( node -> data.print.name);
-            printf("%d",value);
+            printf("%d\n",value);
+            break;
+        }
+
+        case NODE_PRINT_EXPR: {          
+            ASTNode *expr = node->data.print_expr.expr;
+            
+            if (expr->type == NODE_STRING) {
+                /* String literal print */
+                printf("%s\n", expr->data.string.value);
+            } else {
+                /* Expression evaluate print */
+                int value = eval_expr(expr);
+                printf("%d\n", value);
+            }
             break;
         }
 

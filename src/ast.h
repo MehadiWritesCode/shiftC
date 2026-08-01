@@ -3,10 +3,12 @@
 
 typedef enum {
     NODE_NUMBER,
+    NODE_STRING,
     NODE_IDENTIFIER,
     NODE_BINOP,
     NODE_ASSIGN,
     NODE_PRINT,
+    NODE_PRINT_EXPR,
     NODE_IF,
     NODE_WHILE,
     NODE_STATEMENT_LIST,
@@ -38,6 +40,10 @@ struct ASTNode{
             int value;
         }number;
 
+        struct{                         
+            char *value;
+        } string;
+
         /* NODE_IDENTIFIER */
         struct{
             char *name;
@@ -60,6 +66,10 @@ struct ASTNode{
          struct{
             char *name;
          }print;
+
+         struct{                         /* ← নতুন */
+            ASTNode *expr;
+        } print_expr;
 
          /* NODE_IF: if (cond) { then_body } else { else_body } */
          struct{
@@ -86,10 +96,12 @@ struct ASTNode{
 
 // CONSTRUCTOR FUNCTION FOR EACH NODE TYPE
 ASTNode *create_number_node(int value);
+ASTNode *create_string_node(char *value);
 ASTNode *create_identifier_node(char *name);
 ASTNode *create_binop_node(BinOpType op, ASTNode *left, ASTNode *right);
 ASTNode *create_assign_node(char *name, ASTNode *expr);
 ASTNode *create_print_node(char *name);
+ASTNode *create_print_expr_node(ASTNode *expr); 
 ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body);
 ASTNode *create_while_node(ASTNode *cond, ASTNode *body);
 ASTNode *create_statement_list(ASTNode *statement, ASTNode *next);

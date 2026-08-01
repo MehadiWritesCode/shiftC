@@ -1,7 +1,10 @@
-set x =10
+set x = 15
 set y = 10 
 
-if (x > y){
-print x 
+while (y < x){
+
+    print "hello i am y : "
+    print y
+    set y = y + 1
 }
-else{ print y}
+
