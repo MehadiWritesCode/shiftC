@@ -1,3 +1,5 @@
+LICENSE Copyright © 2026 **Md. Mehadi Hasan**. This project is licensed under [CC BY-NC-SA 4.0](https://github.com/MehadiWritesCode/cgcp/blob/main/LICENSE).
+
 # ShiftC Compiler
 
 A metamorphic compiler built in C using Flex and Bison.
@@ -59,5 +61,5 @@ Lexer → Parser → AST → IR → Mutate → CodeGen
 
 ## Author
 
-Name    : Mehadi
-Project : shiftC
+**Made by MD. Mehadi Hasan**
+📧 mehadi.hasan.engr@gmail.com
