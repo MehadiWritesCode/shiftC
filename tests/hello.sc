@@ -1,10 +1,14 @@
 set x = 15
 set y = 10 
+if (x == y){
+    print ("I love Mehadi")
 
-while (y < x){
+}else{
 
-    print "hello i am y : "
-    print y
-    set y = y + 1
+    print x+y
+}
+
+for (set i = 0; i < 5 ; i++){
+    print (i)
 }
 

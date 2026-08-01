@@ -40,11 +40,6 @@ ASTNode *create_assign_node(char *name, ASTNode *expr) {
     return node;
 }
 
-ASTNode *create_print_node(char *name) {
-    ASTNode *node = new_node(NODE_PRINT);
-    node->data.print.name = strdup(name);
-    return node;
-}
 
 ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body) {
     ASTNode *node = new_node(NODE_IF);
@@ -58,6 +53,15 @@ ASTNode *create_while_node(ASTNode *cond, ASTNode *body) {
     ASTNode *node = new_node(NODE_WHILE);
     node->data.while_stmt.cond = cond;
     node->data.while_stmt.body = body;
+    return node;
+}
+
+ASTNode *create_for_node(ASTNode *init, ASTNode *cond, ASTNode *update, ASTNode *body){
+    ASTNode *node = new_node(NODE_FOR);
+    node->data.for_stmt.init = init;
+    node->data.for_stmt.cond = cond;
+    node->data.for_stmt.update = update;
+    node->data.for_stmt.body = body;
     return node;
 }
 
@@ -116,11 +120,6 @@ void print_ast(ASTNode *node, int indent){
             print_ast(node->data.assign.expr, indent + 1);
             break;
 
-        case NODE_PRINT:
-            print_indent(indent);
-            printf("Print: %s\n", node->data.print.name);
-            break;
-
         case NODE_IF:
             print_indent(indent);
             printf("If:\n");
@@ -142,6 +141,18 @@ void print_ast(ASTNode *node, int indent){
             print_indent(indent);
             printf("Body:\n");
             print_ast(node->data.while_stmt.body, indent + 1);
+            break;
+
+        case NODE_FOR:
+            printf("For:\n");
+            printf("Init:\n");
+            print_ast(node->data.for_stmt.init, indent + 2);
+            printf("Condition:\n");
+            print_ast(node->data.for_stmt.cond, indent + 2);
+            printf("Update:\n");
+            print_ast(node->data.for_stmt.update, indent + 2);
+            printf("Body:\n");
+            print_ast(node->data.for_stmt.body, indent + 2);
             break;
 
         case NODE_STATEMENT_LIST:

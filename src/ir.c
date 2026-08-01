@@ -83,11 +83,18 @@ int eval_expr(ASTNode *node){
 
                   return left/right;
 
+                case OP_MOD: return left % right;
+
                 case OP_EQUAL: return left == right;
+                case OP_NOT_EQUAL: return left != right;
                 case OP_GREATER: return left > right;
                 case OP_LESS: return left < right;
                 case OP_GREATER_EQUAL: return left >= right;
                 case OP_LESS_EQUAL: return left <= right;
+
+                case OP_AND: return left && right;            
+                case OP_OR: return left || right;             
+                case OP_NOT: return !right;
                 default: return 0;
             }
         }
@@ -113,12 +120,6 @@ void execute_statement(ASTNode *node){
             break;
         }
 
-        case NODE_PRINT: {
-
-            int value = get_variable( node -> data.print.name);
-            printf("%d\n",value);
-            break;
-        }
 
         case NODE_PRINT_EXPR: {          
             ASTNode *expr = node->data.print_expr.expr;
@@ -153,6 +154,21 @@ void execute_statement(ASTNode *node){
             break;
         }
 
+        case NODE_FOR:{                                    
+            if (node->data.for_stmt.init) {
+                execute_statement(node->data.for_stmt.init);
+            }
+            
+            while (eval_expr(node->data.for_stmt.cond)) {
+                execute_statement_list(node->data.for_stmt.body);
+                
+                if (node->data.for_stmt.update) {
+                    execute_statement(node->data.for_stmt.update);
+                }
+            }
+            break;
+        }
+
         default: break;
 
     }
@@ -171,9 +187,17 @@ void execute_statement_list(ASTNode *node){
     }
 }
 
+void cleanup_symbol_table() {
+    for (int i = 0; i < symbol_count; i++) {
+        free(symbols[i].name);
+    }
+    free(symbols);
+}
 
 void interpret(ASTNode *root){
      init_symbol_table();
      if(!root) return;
      execute_statement_list(root);
+
+     cleanup_symbol_table();
 }

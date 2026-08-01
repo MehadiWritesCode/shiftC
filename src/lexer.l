@@ -16,20 +16,26 @@
 "if"          {return IF;}
 "else"        {return ELSE;}
 "while"       {return WHILE;}
-
+"for"         {return FOR;} 
 
 "=="         { return EQUAL; }
+"!="         { return NOT_EQUAL; }
 ">="         { return GREATER_EQUAL; }
 "<="         { return LESS_EQUAL; }
 ">"          { return GREATER; }
 "<"          { return LESS; }
 
+"++"         { return INCREMENT; }      
+"--"         { return DECREMENT; }      
+"&&"         { return AND; }            
+"||"         { return OR; }             
+"!"          { return NOT; } 
 
 "+"           {return PLUS;}
 "-"           {return MINUS;}
 "*"           {return MUL;}
 "/"           {return DIV;}
-
+"%"           {return MOD;}
 
 "="           {return ASSIGN;}
 
@@ -38,8 +44,10 @@
 ")"          {return RIGHT_PAREN;}
 "{"          {return LEFT_BRACE;}
 "}"          {return RIGHT_BRACE;}
+";"           {return SEMI;} 
 
-\"[^\"]*\"    { yylval.name = strdup(yytext); return STRING; } 
+\"([^\"]*)\"  { yylval.name = strdup(yytext + 1); 
+                yylval.name[strlen(yylval.name)-1] = '\0'; return STRING; }
 
 [0-9]+          { yylval.number = atoi(yytext); return NUMBER; }
 [a-zA-Z_][a-zA-Z0-9_]*  { yylval.name = strdup(yytext); return IDENTIFIER; }

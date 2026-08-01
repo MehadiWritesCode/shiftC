@@ -7,11 +7,15 @@ typedef enum {
     NODE_IDENTIFIER,
     NODE_BINOP,
     NODE_ASSIGN,
-    NODE_PRINT,
     NODE_PRINT_EXPR,
     NODE_IF,
     NODE_WHILE,
+    NODE_FOR,
     NODE_STATEMENT_LIST,
+    OP_MOD,           
+    OP_AND,           
+    OP_OR,            
+    OP_NOT 
 
 }NodeType;
 
@@ -21,6 +25,7 @@ typedef enum{
     OP_MUL,
     OP_DIV,
     OP_EQUAL,
+    OP_NOT_EQUAL,
     OP_GREATER,
     OP_LESS,
     OP_GREATER_EQUAL,
@@ -62,11 +67,6 @@ struct ASTNode{
             ASTNode *expr;
          }assign;
 
-         /* NODE_PRINT: print name */
-         struct{
-            char *name;
-         }print;
-
          struct{                         /* ← নতুন */
             ASTNode *expr;
         } print_expr;
@@ -84,6 +84,14 @@ struct ASTNode{
             ASTNode *body;  
          }while_stmt;
 
+         /* NODE_FOR: for (init; cond; update) { body } */
+         struct{
+            ASTNode *init;      
+            ASTNode *cond;      
+            ASTNode *update;    
+            ASTNode *body;      
+         }for_stmt;
+
          /* NODE_STATEMENT_LIST: linked list of statements */
          struct{
             ASTNode *statement;
@@ -100,10 +108,10 @@ ASTNode *create_string_node(char *value);
 ASTNode *create_identifier_node(char *name);
 ASTNode *create_binop_node(BinOpType op, ASTNode *left, ASTNode *right);
 ASTNode *create_assign_node(char *name, ASTNode *expr);
-ASTNode *create_print_node(char *name);
 ASTNode *create_print_expr_node(ASTNode *expr); 
 ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body);
 ASTNode *create_while_node(ASTNode *cond, ASTNode *body);
+ASTNode *create_for_node(ASTNode *init, ASTNode *cond, ASTNode *update, ASTNode *body); 
 ASTNode *create_statement_list(ASTNode *statement, ASTNode *next);
 
 // PRINT AST TREE
