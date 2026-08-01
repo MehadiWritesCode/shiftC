@@ -2,6 +2,11 @@
     #include<stdio.h>
     #include <string.h> 
     #include "parser.tab.h"
+    
+    #define RED     "\x1b[31m"      
+    #define YELLOW  "\x1b[33m"      
+    #define RESET   "\x1b[0m"       
+    #define BOLD    "\x1b[1m"       
 %}
 
 %%
@@ -52,7 +57,23 @@
 [0-9]+          { yylval.number = atoi(yytext); return NUMBER; }
 [a-zA-Z_][a-zA-Z0-9_]*  { yylval.name = strdup(yytext); return IDENTIFIER; }
 
-.               { printf("Unknown character: %s\n", yytext); }
+
+.  { 
+    fprintf(stderr, "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, RED BOLD "❌ LEXICAL ERROR" RESET "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, "Unknown character: '%s'\n", yytext);
+    fprintf(stderr, "Character code: %d\n\n", yytext[0]);
+    
+    fprintf(stderr, YELLOW BOLD "💡 Valid Characters:" RESET "\n");
+    fprintf(stderr, "  Letters:     a-z, A-Z, _\n");
+    fprintf(stderr, "  Numbers:     0-9\n");
+    fprintf(stderr, "  Operators:   +, -, *, /, %%, ==, !=, &&, ||\n");
+    fprintf(stderr, "  Symbols:     ( ) { } ; =\n");
+    fprintf(stderr, "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n\n");
+}
 
 %%
 

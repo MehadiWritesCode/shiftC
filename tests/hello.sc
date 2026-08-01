@@ -8,7 +8,7 @@ if (x == y){
     print x+y
 }
 
-for (set i = 0; i < 5 ; i++){
+for (set i = 0 ; i < 5 ; i++){
     print (i)
 }
 

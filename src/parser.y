@@ -101,6 +101,33 @@ expr:
 %%
 
 /* error print */
+#define RED     "\x1b[31m"
+#define YELLOW  "\x1b[33m"
+#define RESET   "\x1b[0m"
+#define BOLD    "\x1b[1m"
+
+/* Better error message */
 void yyerror(const char *s) {
-    printf("Syntax Error: %s\n", s);
+    fprintf(stderr, "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, RED BOLD "❌ SYNTAX ERROR" RESET "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, "Problem: %s\n\n", s);
+    
+    fprintf(stderr, YELLOW BOLD "📚 Common Patterns:" RESET "\n");
+    fprintf(stderr, "  Variable:    set x = 10\n");
+    fprintf(stderr, "  Print:       print (x)\n");
+    fprintf(stderr, "  Condition:   if (x > 5) { ... }\n");
+    fprintf(stderr, "  Loop:        while (x < 10) { ... }\n");
+    fprintf(stderr, "  For Loop:    for (set i = 0; i < 5; i++) { ... }\n");
+    fprintf(stderr, "\n");
+    
+    fprintf(stderr, YELLOW BOLD "💡 Quick Tips:" RESET "\n");
+    fprintf(stderr, "  • Use 'set' for variables\n");
+    fprintf(stderr, "  • Use 'print' for output\n");
+    fprintf(stderr, "  • Braces required: { }\n");
+    fprintf(stderr, "  • Semicolons in for loop only\n");
+    fprintf(stderr, "\n");
+    
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n\n");
 }

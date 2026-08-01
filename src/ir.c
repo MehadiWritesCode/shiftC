@@ -4,6 +4,26 @@
 #include <string.h>
 #include "ast.h"
 
+
+#define RED     "\x1b[31m"
+#define YELLOW  "\x1b[33m"
+#define GREEN   "\x1b[32m"
+#define RESET   "\x1b[0m"
+#define BOLD    "\x1b[1m"
+
+
+/* Comprehensive Error Handler */
+void print_runtime_error(const char *error_type, const char *message, const char *hint) {
+    fprintf(stderr, "\n");
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, RED BOLD "❌ RUNTIME ERROR: %s" RESET "\n", error_type);
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n");
+    fprintf(stderr, "Message: %s\n", message);
+    fprintf(stderr, "Hint:    %s\n\n", hint);
+    fprintf(stderr, RED BOLD "═══════════════════════════════════════" RESET "\n\n");
+}
+
+
 // for variable name & value
 typedef struct {
     char *name;
@@ -18,7 +38,7 @@ int symbol_capacity = 10;
 void init_symbol_table(){
     symbols = malloc(sizeof(Symbol) * symbol_capacity);
     if (!symbols) {
-        fprintf(stderr, "Error: memory allocation failed\n");
+        print_runtime_error("MEMORY ALLOCATION FAILED", "Cannot allocate memory for symbol table", "System ran out of memory. Try freeing up space and run again.");
         exit(1);
     }
 }
@@ -29,7 +49,13 @@ int get_variable(char *name){
             return symbols[i].value;
         }
     }
-    fprintf(stderr, "Error: variable '%s' not found\n", name);
+
+    char msg[256];
+    sprintf(msg, "Variable '%s' has not been declared", name);
+    char hint[256];
+    sprintf(hint, "Use: set %s = value", name);
+    
+    print_runtime_error("UNDEFINED VARIABLE", msg, hint);
     exit(1);
 
 }
@@ -77,7 +103,9 @@ int eval_expr(ASTNode *node){
 
                 case OP_DIV:
                   if(right == 0 ){
-                    fprintf(stderr, "Error: division by zero\n");
+                    char msg[256];
+                    sprintf(msg, "Cannot divide %d by 0", left);
+                    print_runtime_error("DIVISION BY ZERO", msg, "Division by zero is undefined. Check your expression.");
                     exit(1);
                   }
 
