@@ -1,4 +1,4 @@
-LICENSE Copyright © 2026 **Md. Mehadi Hasan**. This project is licensed under [CC BY-NC-SA 4.0](https://github.com/MehadiWritesCode/cgcp/blob/main/LICENSE).
+## 📄LICENSE Copyright © 2026 **Md. Mehadi Hasan**. This project is licensed under [CC BY-NC-SA 4.0](https://github.com/MehadiWritesCode/cgcp/blob/main/LICENSE).
 
 # ShiftC Compiler
 
@@ -7,7 +7,7 @@ ShiftC takes `.sc` source files and transforms the code
 through lexical analysis, parsing, IR generation, and
 code mutation.
 
-## Project Structure
+## 📁Project Structure
 
 shiftC/
 ├── src/
@@ -26,15 +26,15 @@ shiftC/
 ├── Makefile
 └── README.md
 
-## Language: ShiftLang (.sc)
+## 💻Language: ShiftLang (.sc)
 
 set x = 10
 set y = x + 5
 if (x > y) {
-    print x
+    print (x)
 }
 
-## Features
+## ✨Features
 
 - Lexical Analysis (Flex)
 - Parsing + AST Generation (Bison)
@@ -42,7 +42,7 @@ if (x > y) {
 - Code Mutation / Transformation
 - Control Flow Graph (CFG)
 
-## Requirements
+## ⚙️Requirements
 
 - GCC 15+
 - Flex 2.6+
@@ -50,16 +50,16 @@ if (x > y) {
 - Make
 - Linux (Kali/Ubuntu)
 
-## Build & Run
+## ▶️Build & Run
 
 make
 ./shiftc tests/hello.sc
 
-## Compiler Phases
+## 🔄Compiler Phases
 
 Lexer → Parser → AST → IR → Mutate → CodeGen
 
-## Author
+## 👤Author
 
 **Made by MD. Mehadi Hasan**
 📧 mehadi.hasan.engr@gmail.com
