@@ -1,14 +1,19 @@
-set x = 15
-set y = 10 
-if (x == y){
-    print ("I love Mehadi")
+print("Enter a number : ")
+input x 
+print("Enter another number : ")
+input y
 
-}else{
-
-    print x+y
+if( x % 2 == 0){
+    print("Even")
 }
 
-for (set i = 0 ; i < 5 ; i++){
-    print (i)
+
+for ( set i = 1 ; i < x ; i++){
+    if( i  % 2 ==  0){
+        continue
+    } else{
+        print("Odd number")
+    }
 }
+
 

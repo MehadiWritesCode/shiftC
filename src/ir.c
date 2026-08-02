@@ -4,6 +4,9 @@
 #include <string.h>
 #include "ast.h"
 
+/* Global flags for break/continue */
+int break_flag = 0;     
+int continue_flag = 0;   
 
 #define RED     "\x1b[31m"
 #define YELLOW  "\x1b[33m"
@@ -149,6 +152,22 @@ void execute_statement(ASTNode *node){
         }
 
 
+        case NODE_INPUT: {             
+            int value;
+            scanf("%d", &value);
+            set_variable(node->data.input.name, value);
+            break;
+        }
+
+        case NODE_BREAK:           
+            break_flag = 1;
+            break;
+
+        case NODE_CONTINUE:        
+            continue_flag = 1;
+            break;
+
+
         case NODE_PRINT_EXPR: {          
             ASTNode *expr = node->data.print_expr.expr;
             
@@ -178,25 +197,41 @@ void execute_statement(ASTNode *node){
 
             while (eval_expr(node->data.while_stmt.cond)) {
                 execute_statement_list(node->data.while_stmt.body);
-            }
-            break;
-        }
-
-        case NODE_FOR:{                                    
-            if (node->data.for_stmt.init) {
-                execute_statement(node->data.for_stmt.init);
-            }
-            
-            while (eval_expr(node->data.for_stmt.cond)) {
-                execute_statement_list(node->data.for_stmt.body);
-                
-                if (node->data.for_stmt.update) {
-                    execute_statement(node->data.for_stmt.update);
+                if (break_flag) {              
+                    break_flag = 0;
+                    break;
+                }
+                if (continue_flag) {
+                    continue_flag = 0;
+                    continue;
                 }
             }
             break;
         }
 
+        case NODE_FOR:{                                    
+           if (node->data.for_stmt.init) {
+               execute_statement(node->data.for_stmt.init);
+            }
+    
+             while (eval_expr(node->data.for_stmt.cond)) {
+                 execute_statement_list(node->data.for_stmt.body);
+        
+                     if (break_flag) {              
+                         break_flag = 0;
+                        break;
+                    }
+        
+                    if (continue_flag) {
+                        continue_flag = 0;
+                    }
+        
+                    if (node->data.for_stmt.update) {
+                         execute_statement(node->data.for_stmt.update);
+                    }
+                 }
+            break;
+        }
         default: break;
 
     }

@@ -17,7 +17,7 @@ ASTNode *root = NULL;
 }
 
  /* Token Declarations */
-%token SET PRINT IF ELSE WHILE FOR SEMI
+%token SET PRINT IF ELSE WHILE FOR SEMI INPUT BREAK CONTINUE
 %token PLUS MINUS MUL DIV MOD
 %token ASSIGN
 %token EQUAL NOT_EQUAL GREATER LESS GREATER_EQUAL LESS_EQUAL
@@ -58,7 +58,10 @@ statement_list:
 ; 
 
 statement:
-    SET IDENTIFIER ASSIGN expr {$$ = create_assign_node($2, $4);}
+    BREAK                      { $$ = create_break_node(); }      
+  | CONTINUE                   { $$ = create_continue_node(); }
+  | INPUT IDENTIFIER           { $$ = create_input_node($2); }
+  | SET IDENTIFIER ASSIGN expr {$$ = create_assign_node($2, $4);}
   | IDENTIFIER INCREMENT       { $$ = create_assign_node($1, create_binop_node(OP_PLUS, create_identifier_node($1), create_number_node(1))); }
   | IDENTIFIER DECREMENT       { $$ = create_assign_node($1, create_binop_node(OP_MINUS, create_identifier_node($1), create_number_node(1))); } 
   | PRINT expr                 { $$ = create_print_expr_node($2); }

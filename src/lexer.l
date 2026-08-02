@@ -22,6 +22,9 @@
 "else"        {return ELSE;}
 "while"       {return WHILE;}
 "for"         {return FOR;} 
+"input"       {return INPUT;}
+"break"       {return BREAK;}      
+"continue"    {return CONTINUE;}
 
 "=="         { return EQUAL; }
 "!="         { return NOT_EQUAL; }

@@ -40,6 +40,23 @@ ASTNode *create_assign_node(char *name, ASTNode *expr) {
     return node;
 }
 
+ASTNode *create_input_node(char *name){      
+    ASTNode *node = new_node(NODE_INPUT);
+    node->data.input.name = strdup(name);
+    return node;
+}
+
+
+ASTNode *create_break_node(){      
+    ASTNode *node = new_node(NODE_BREAK);
+    return node;
+}
+
+ASTNode *create_continue_node(){   
+    ASTNode *node = new_node(NODE_CONTINUE);
+    return node;
+}
+
 
 ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body) {
     ASTNode *node = new_node(NODE_IF);
@@ -120,6 +137,14 @@ void print_ast(ASTNode *node, int indent){
             print_ast(node->data.assign.expr, indent + 1);
             break;
 
+        case NODE_BREAK:           
+            printf("Break\n");
+            break;
+
+        case NODE_CONTINUE:        
+            printf("Continue\n");
+            break;
+
         case NODE_IF:
             print_indent(indent);
             printf("If:\n");
@@ -163,6 +188,10 @@ void print_ast(ASTNode *node, int indent){
         case NODE_STRING:
             print_indent(indent);
             printf("String: \"%s\"\n", node->data.string.value);
+            break;
+
+        case NODE_INPUT:               
+            printf("Input: %s\n", node->data.input.name);
             break;
 
         case NODE_PRINT_EXPR:

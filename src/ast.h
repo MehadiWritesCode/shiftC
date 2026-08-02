@@ -8,6 +8,9 @@ typedef enum {
     NODE_BINOP,
     NODE_ASSIGN,
     NODE_PRINT_EXPR,
+    NODE_INPUT,
+    NODE_BREAK,           
+    NODE_CONTINUE,
     NODE_IF,
     NODE_WHILE,
     NODE_FOR,
@@ -67,6 +70,10 @@ struct ASTNode{
             ASTNode *expr;
          }assign;
 
+         struct{
+            char *name;
+         }input;
+
          struct{                         /* ← নতুন */
             ASTNode *expr;
         } print_expr;
@@ -109,7 +116,10 @@ ASTNode *create_identifier_node(char *name);
 ASTNode *create_binop_node(BinOpType op, ASTNode *left, ASTNode *right);
 ASTNode *create_assign_node(char *name, ASTNode *expr);
 ASTNode *create_print_expr_node(ASTNode *expr); 
+ASTNode *create_input_node(char *name);
 ASTNode *create_if_node(ASTNode *cond, ASTNode *then_body, ASTNode *else_body);
+ASTNode *create_break_node();      
+ASTNode *create_continue_node();
 ASTNode *create_while_node(ASTNode *cond, ASTNode *body);
 ASTNode *create_for_node(ASTNode *init, ASTNode *cond, ASTNode *update, ASTNode *body); 
 ASTNode *create_statement_list(ASTNode *statement, ASTNode *next);
