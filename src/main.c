@@ -1,5 +1,6 @@
 // src/main.c
 #include<stdio.h>
+#include <stdlib.h>
 #include "ast.h" 
 #include "ir.h"
 #include "codegen.h" 
@@ -42,7 +43,21 @@ int main(
         generate_code(root);
         printf("\n✅ C code generated successfully!\n");
         
-        cleanup_symbol_table();                              
+        cleanup_symbol_table();  
+        
+        //gcc command------------------------------
+        printf("\n=== Building Executable ===\n");
+        int compile_status = system("gcc output/output.c -o output/program");
+
+        if (compile_status != 0) {
+            fprintf(stderr, "❌ gcc compilation failed.\n");
+            return 1;
+        }
+
+        printf("✅ Build successful!\n");
+        printf("\n=== Program Output ===\n\n");
+        // system("./output/program");
+        system("konsole -e bash -c './output/program; echo; echo Press Enter to close...; read' &");
 
     } else {
         printf("Parsing failed.\n");
