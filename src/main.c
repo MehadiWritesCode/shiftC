@@ -3,13 +3,13 @@
 #include "ast.h" 
 #include "ir.h"
 
-extern int yyparse(); /* Parser start function, defined in parser.tab.c by Bison */
-extern FILE *yyin; /* Lexer input file variable, defined in lex.yy.c by Flex */
+extern int yyparse();
+extern FILE *yyin;
 extern ASTNode *root;
 
 int main(
-    int argc,      /* total number of arguments passed from terminal */
-    char *argv[]   /* argument values: argv[0]=program, argv[1]=input file */
+    int argc,
+    char *argv[]
 ) {
 
     if (argc < 2) {
@@ -23,7 +23,7 @@ int main(
         return 1;
     }
 
-    int result = yyparse();   /* return value ekhon 'result' e store hocche */
+    int result = yyparse();
     fclose(yyin);
 
     if (result == 0) {
@@ -32,8 +32,16 @@ int main(
         printf("\n=== AST Tree ===\n");
         print_ast(root, 0);
         
-        printf("\n=== Program Output ===\n");
-        interpret(root);
+        printf("\n=== Semantic Analysis ===\n");           
+        init_symbol_table();                                
+        semantic_check(root);                               
+        printf("✅ No semantic errors found!\n");           
+        
+        printf("\n=== Compiling to C ===\n");
+        generate_code(root);
+        printf("\n✅ C code generated successfully!\n");
+        
+        cleanup_symbol_table();                              
 
     } else {
         printf("Parsing failed.\n");

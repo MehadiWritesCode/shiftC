@@ -46,208 +46,31 @@ void init_symbol_table(){
     }
 }
 
-int get_variable(char *name){
-    for (int i = 0 ; i < symbol_count ;i++){
-        if (strcmp(symbols[i].name, name) == 0) {
-            return symbols[i].value;
-        }
-    }
-
-    char msg[256];
-    sprintf(msg, "Variable '%s' has not been declared", name);
-    char hint[256];
-    sprintf(hint, "Use: set %s = value", name);
-    
-    print_runtime_error("UNDEFINED VARIABLE", msg, hint);
-    exit(1);
-
-}
-
-void set_variable(char *name, int value){
+int variable_exists(char *name){
     for (int i = 0; i < symbol_count; i++) {
         if (strcmp(symbols[i].name, name) == 0) {
-            symbols[i].value = value;
-            return;
+            return 1;
         }
     }
+    return 0;
+}
 
-    if(symbol_count >= symbol_capacity){
-        symbol_capacity *=2;
+
+void declare_variable(char *name){
+   if(variable_exists(name)) return;
+
+   if(symbol_count >= symbol_capacity){
+    symbol_capacity *= 2;
         symbols = realloc(symbols, sizeof(Symbol) * symbol_capacity);
         if(!symbols){
-            fprintf(stderr, "Error: memory reallocation failed\n");
+            print_runtime_error("MEMORY REALLOCATION FAILED", 
+                               "Cannot expand symbol table", 
+                               "System ran out of memory.");
             exit(1);
         }
-    }
-
-    symbols[symbol_count].name = strdup(name);
-    symbols[symbol_count].value = value;
-    symbol_count++;
-}
-
-int eval_expr(ASTNode *node){
-    if(!node) return 0;
-
-    switch(node -> type){
-
-        case NODE_NUMBER: return node -> data.number.value;
-        case NODE_STRING: return 0;
-        case NODE_IDENTIFIER: return get_variable(node -> data.identifier.name);
-        case NODE_BINOP:{
-
-            int left = eval_expr(node->data.binop.left);
-            int right = eval_expr(node->data.binop.right);
-
-            switch (node->data.binop.op){
-
-                case OP_PLUS: return left + right;
-                case OP_MINUS: return left - right;
-                case OP_MUL: return left * right;
-
-                case OP_DIV:
-                  if(right == 0 ){
-                    char msg[256];
-                    sprintf(msg, "Cannot divide %d by 0", left);
-                    print_runtime_error("DIVISION BY ZERO", msg, "Division by zero is undefined. Check your expression.");
-                    exit(1);
-                  }
-
-                  return left/right;
-
-                case OP_MOD: return left % right;
-
-                case OP_EQUAL: return left == right;
-                case OP_NOT_EQUAL: return left != right;
-                case OP_GREATER: return left > right;
-                case OP_LESS: return left < right;
-                case OP_GREATER_EQUAL: return left >= right;
-                case OP_LESS_EQUAL: return left <= right;
-
-                case OP_AND: return left && right;            
-                case OP_OR: return left || right;             
-                case OP_NOT: return !right;
-                default: return 0;
-            }
-        }
-
-        default: return 0;
-    }
-    
-}
-
-void execute_statement(ASTNode *node);
-void execute_statement_list(ASTNode *node);
-
-void execute_statement(ASTNode *node){
-     
-    if (!node) return;
-
-    switch(node -> type){
-
-        case NODE_ASSIGN: {
-
-            int value = eval_expr(node -> data.assign.expr);
-            set_variable(node -> data.assign.name ,value);
-            break;
-        }
-
-
-        case NODE_INPUT: {             
-            int value;
-            scanf("%d", &value);
-            set_variable(node->data.input.name, value);
-            break;
-        }
-
-        case NODE_BREAK:           
-            break_flag = 1;
-            break;
-
-        case NODE_CONTINUE:        
-            continue_flag = 1;
-            break;
-
-
-        case NODE_PRINT_EXPR: {          
-            ASTNode *expr = node->data.print_expr.expr;
-            
-            if (expr->type == NODE_STRING) {
-                /* String literal print */
-                printf("%s\n", expr->data.string.value);
-            } else {
-                /* Expression evaluate print */
-                int value = eval_expr(expr);
-                printf("%d\n", value);
-            }
-            break;
-        }
-
-        case NODE_IF:{
-
-            int cond = eval_expr(node->data.if_stmt.cond);
-            if (cond) {
-                execute_statement_list(node->data.if_stmt.then_body);
-            } else if (node->data.if_stmt.else_body) {
-                execute_statement_list(node->data.if_stmt.else_body);
-            }
-            break;
-        }
-
-        case NODE_WHILE:{
-
-            while (eval_expr(node->data.while_stmt.cond)) {
-                execute_statement_list(node->data.while_stmt.body);
-                if (break_flag) {              
-                    break_flag = 0;
-                    break;
-                }
-                if (continue_flag) {
-                    continue_flag = 0;
-                    continue;
-                }
-            }
-            break;
-        }
-
-        case NODE_FOR:{                                    
-           if (node->data.for_stmt.init) {
-               execute_statement(node->data.for_stmt.init);
-            }
-    
-             while (eval_expr(node->data.for_stmt.cond)) {
-                 execute_statement_list(node->data.for_stmt.body);
-        
-                     if (break_flag) {              
-                         break_flag = 0;
-                        break;
-                    }
-        
-                    if (continue_flag) {
-                        continue_flag = 0;
-                    }
-        
-                    if (node->data.for_stmt.update) {
-                         execute_statement(node->data.for_stmt.update);
-                    }
-                 }
-            break;
-        }
-        default: break;
-
-    }
-}
-
-
-void execute_statement_list(ASTNode *node){
-
-    if(!node) return;
-
-    if(node -> type == NODE_STATEMENT_LIST){
-        execute_statement(node->data.statement_list.statement);
-        execute_statement_list(node->data.statement_list.next);
-    }else{
-        execute_statement(node);
-    }
+   }
+   symbols[symbol_count].name = strdup(name);
+   symbol_count++;
 }
 
 void cleanup_symbol_table() {
@@ -257,10 +80,114 @@ void cleanup_symbol_table() {
     free(symbols);
 }
 
-void interpret(ASTNode *root){
-     init_symbol_table();
-     if(!root) return;
-     execute_statement_list(root);
+// SEMANTIC CHECK - Expression Check
 
-     cleanup_symbol_table();
+void semantic_check_expr(ASTNode *node){
+     if(!node) return;
+
+     switch(node -> type){
+        case NODE_NUMBER:
+        case NODE_STRING: break;
+
+
+        case NODE_IDENTIFIER: {
+            if (!variable_exists(node->data.identifier.name)) {
+                char msg[256];
+                sprintf(msg, "Variable '%s' used before declaration", 
+                        node->data.identifier.name);
+                char hint[256];
+                sprintf(hint, "Declare it first: set %s = value", 
+                        node->data.identifier.name);
+                print_runtime_error("UNDECLARED VARIABLE", msg, hint);
+                exit(1);
+            }
+            break;
+        }
+
+        case NODE_BINOP: {
+            semantic_check_expr(node->data.binop.left);
+            semantic_check_expr(node->data.binop.right);
+
+            if (node -> data.binop.op == OP_DIV || node->data.binop.op == OP_MOD){
+                ASTNode *right = node -> data.binop.right;
+
+                if(right && right -> type == NODE_NUMBER && right->data.number.value == 0){
+                    print_runtime_error("DIVISION BY ZERO", 
+                                       "Cannot divide by literal 0", 
+                                       "Check your expression - division by zero is undefined.");
+                    exit(1);
+                }
+            }
+            break;
+        }
+
+        default:
+            break;
+     }
 }
+
+// SEMANTIC CHECK - statement check 
+void semantic_check(ASTNode *node){
+    if(!node) return;
+
+    switch (node -> type){
+        case NODE_ASSIGN: {
+            semantic_check_expr(node->data.assign.expr);
+            declare_variable(node->data.assign.name);  
+            break;
+        }
+
+        case NODE_INPUT: {
+            declare_variable(node->data.input.name);
+            break;
+        }
+
+        case NODE_PRINT_EXPR: {
+            semantic_check_expr(node->data.print_expr.expr);
+            break;
+        }
+
+        case NODE_IF: {
+            semantic_check_expr(node->data.if_stmt.cond);
+            semantic_check(node->data.if_stmt.then_body);
+
+            if (node->data.if_stmt.else_body) {
+                semantic_check(node->data.if_stmt.else_body);
+            }
+            break;
+        }
+
+        case NODE_WHILE: {
+            semantic_check_expr(node->data.while_stmt.cond);
+            semantic_check(node->data.while_stmt.body);
+            break;
+        }
+
+        case NODE_FOR: {
+            if (node->data.for_stmt.init) {
+                semantic_check(node->data.for_stmt.init);
+            }
+            semantic_check_expr(node->data.for_stmt.cond);
+
+            if (node->data.for_stmt.update) {
+                semantic_check(node->data.for_stmt.update);
+            }
+
+            semantic_check(node->data.for_stmt.body);
+            break;
+        }
+
+        case NODE_BREAK:
+        case NODE_CONTINUE:
+            break;
+
+        case NODE_STATEMENT_LIST: {
+            semantic_check(node->data.statement_list.statement);
+            semantic_check(node->data.statement_list.next);
+            break;
+        }
+
+        default: break;
+    }
+}
+
