@@ -2,6 +2,7 @@
 #include<stdio.h>
 #include "ast.h" 
 #include "ir.h"
+#include "codegen.h" 
 
 extern int yyparse();
 extern FILE *yyin;
