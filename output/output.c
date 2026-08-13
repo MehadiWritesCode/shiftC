@@ -7,58 +7,91 @@ int main() {
 
 
 // junk code-----------------------------------------
-     int result_0 = 4;
-    volatile int _junk_7 = 0 + 18;
-    int salary_305_x;
-    scanf("%d", &salary_305_x);
+     int result_0 = 1;
+    volatile int _junk_68 = 18 + 21;
+// -----------------------------------------
+    int cgpa_700_x;
+    scanf("%d", &cgpa_700_x);
 
 
 
 // junk code-----------------------------------------
-     int result_1 = 5;
-    volatile int _junk_1 = 24 + 5;
+     int result_1 = 2;
+    volatile int _junk_42 = 49 + 23;
+// -----------------------------------------
     printf("Enter another number : \n");
+    int section_857_y;
+    scanf("%d", &section_857_y);
 
 
 
 // junk code-----------------------------------------
-     int result_2 = 6;
-    volatile int _junk_13 = 49 + 18;
-    int address_393_y;
-    scanf("%d", &address_393_y);
-    if (((salary_305_x % 2) == 0)) {
-        printf("Even\n");
-    }
-    for (int salary_763_i = 1; (salary_763_i < salary_305_x); salary_763_i = (salary_763_i + 1)) {
-        if (((salary_763_i % 2) == 0)) {
-
-
-
-// junk code-----------------------------------------
-     int result_3 = 4;
-    for(int _dummy_3 = 0; _dummy_3 < 0; _dummy_3++);
+     int result_2 = 8;
+    for(int _dummy_2 = 0; _dummy_2 < 0; _dummy_2++);
       {
-        if(result_3 != 28 || result_3 != 11 || result_3 != 92){
+        if(result_2 != 0 || result_2 != 42 || result_2 != 86){
            printf("you won\n");
           }
       }
 
 
+// -----------------------------------------
+    if (((cgpa_700_x % 2) == 0)) {
+        printf("Even\n");
+    }
+
+
+
+// junk code-----------------------------------------
+     int result_3 = 6;
+    for(int _dummy_3 = 0; _dummy_3 < 0; _dummy_3++);
+      {
+        if(result_3 != 13 || result_3 != 50 || result_3 != 93){
+           printf("you won\n");
+          }
+      }
+
+
+// -----------------------------------------
+    for (int fee_134_i = 1; (fee_134_i < cgpa_700_x); fee_134_i = (fee_134_i + 1)) {
+
+
+
+// junk code-----------------------------------------
+     int result_4 = 7;
+    for(int _dummy_4 = 0; _dummy_4 < 0; _dummy_4++);
+      {
+        if(result_4 != 19 || result_4 != 76 || result_4 != 56){
+           printf("you won\n");
+          }
+      }
+
+
+// -----------------------------------------
+        if (((fee_134_i % 2) == 0)) {
+
+
+
+// junk code-----------------------------------------
+     int result_5 = 4;
+    for(int _dummy_5 = 0; _dummy_5 < 0; _dummy_5++);
+      {
+        if(result_5 != 13 || result_5 != 52 || result_5 != 88){
+           printf("you won\n");
+          }
+      }
+
+
+// -----------------------------------------
             continue;
         } else {
 
 
 
 // junk code-----------------------------------------
-     int result_4 = 5;
-    for(int _dummy_4 = 0; _dummy_4 < 0; _dummy_4++);
-      {
-        if(result_4 != 85 || result_4 != 68 || result_4 != 44){
-           printf("you won\n");
-          }
-      }
-
-
+     int result_6 = 8;
+    volatile int _junk_89 = 44 + 16;
+// -----------------------------------------
             printf("Odd number\n");
         }
     }

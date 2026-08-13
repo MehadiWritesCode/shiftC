@@ -25,8 +25,14 @@ print (expr)     // prints an int or a string literal
 
 ## Data types
 - **Number**: integers only (`[0-9]+`), no floats.
-- **String**: double-quoted (`"like this"`), used only with `print`.
+- **String**: double-quoted (`"like this"`).
 - **Identifier**: `[a-zA-Z_][a-zA-Z0-9_]*`
+
+A string literal is a valid `expr` anywhere an `expr` is expected — for
+example `set x = "hello"` parses fine — but it's only meaningfully
+supported with `print`. Using a string anywhere else (assignment,
+arithmetic, condition) parses but generates invalid C (e.g.
+`int x = "hello";`), which will fail at the `gcc` step.
 
 ## Operators (by precedence, low → high)
 ```
@@ -73,8 +79,9 @@ for (set i = 0; i < 5; i++) {
 }
 ```
 - Fixed 3-part form only: `set IDENT = expr ; expr ; statement`.
-- The init clause must use `set`; the update clause must be a statement
-  (typically `i++` or `i--`).
+- The init clause must use `set`.
+- The update clause is any `statement` — commonly `i++`/`i--`, but a
+  `set` re-assignment like `set i = i + 2` is equally valid there.
 
 ### Loop control
 ```
@@ -97,13 +104,11 @@ continue
 - Floats / doubles
 - `else if` chains (must nest instead)
 - Bare re-assignment without `set`
-- String arithmetic or string variables outside of `print`
+- String arithmetic or string variables used outside `print`
 
 ## Semantic checks (enforced by `ir.c`, at compile time before codegen)
 - **Undeclared variable use** → hard error, compilation stops
-  (see `tests/13_error_undeclared.sc`)
 - **Division or modulo by literal 0** → hard error, compilation stops
-  (see `tests/14_error_div_zero.sc`)
 - No scoping — every `set`/`input` declares into one flat, whole-program
   symbol table (a variable declared inside an `if` or loop is visible
   everywhere after that point).
@@ -111,21 +116,22 @@ continue
 ## Test file index
 | File | Covers |
 |---|---|
-| `01_basic_vars.sc` | `set`, arithmetic, `print` |
-| `02_input_output.sc` | `input`, `print` |
-| `03_if_else.sc` | `if` / `else` |
-| `04_operators.sc` | all arithmetic + comparison operators |
-| `05_logical_ops.sc` | `&&` `\|\|` `!` |
-| `06_while_loop.sc` | `while` |
-| `07_for_loop.sc` | `for` |
-| `08_break_continue.sc` | `break`, `continue` |
-| `09_increment_decrement.sc` | `++`, `--` |
-| `10_nested_structures.sc` | nested `if`/`for` (good for mutation/indent testing) |
-| `11_strings.sc` | string literals |
-| `12_comments.sc` | `//` and `/* */` |
-| `13_error_undeclared.sc` | **negative test**: semantic error |
-| `14_error_div_zero.sc` | **negative test**: semantic error |
-| `15_full_stress_test.sc` | everything combined — best for mutation + junk-injection testing |
+| `hello.sc` | basic `set`, arithmetic, `print` |
+| `io.sc` | `input`, `print` |
+| `ifelse.sc` | `if` / `else` |
+| `operator.sc` | arithmetic + comparison operators |
+| `logical_operator.sc` | `&&` `\|\|` `!` |
+| `whileloop.sc` | `while` |
+| `forloop.sc` | `for` |
+| `break-continue.sc` | `break`, `continue` |
+| `inc_dec_operator.sc` | `++`, `--` |
+| `nested_ifelse.sc` | nested `if` (good for mutation/indent testing) |
+| `string_literal.sc` | string literals |
+| `comments.sc` | `//` and `/* */` |
+| `combine_fetaures.sc` | multiple features combined |
+| `test.sc` | general scratch/testing file |
+
+> Update this table if you add, rename, or remove files in `tests/`.
 
 Run any of them with:
 ```

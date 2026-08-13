@@ -241,6 +241,7 @@ gcc lex.yy.c -lfl -o lexer      ->  compile standalone
 make                            ->  build full project
 ```
 
+---
 
 # Flex — Examples & Explanations
 
@@ -472,3 +473,9 @@ IDENTIFIER(x)
 RBRACE
 EOF -> yywrap() -> stop
 ```
+
+---
+
+## Related files
+- `LEXER.md` — how ShiftC's actual `src/lexer.l` implements these ideas.
+- `BISON.md` — the next stage, which consumes the tokens Flex produces.

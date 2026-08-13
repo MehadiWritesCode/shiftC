@@ -182,3 +182,12 @@ lex.yy.c
 parser.tab.c
 parser.tab.h
 ```
+
+---
+
+## Related files
+- `MAKEFILE.md` — the actual `make` targets that regenerate these files.
+- `FLEX.md` — theory behind how `lex.yy.c` is built from `lexer.l`.
+- `BISON.md` — theory behind how `parser.tab.c`/`.h` are built from `parser.y`.
+- `LEXER.md` / `PARSER.md` — how ShiftC's real source files use these
+  generated outputs.
