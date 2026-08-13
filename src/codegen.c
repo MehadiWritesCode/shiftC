@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include "ast.h"
+#include "mutate.h"
 
 FILE *output_file;
 int indent_level = 0;
@@ -28,7 +29,7 @@ void generate_expr(ASTNode *node){
             break;
         
         case NODE_IDENTIFIER:
-            fprintf(output_file, "%s", node->data.identifier.name);
+            fprintf(output_file, "%s", get_or_create_mutated_name(node->data.identifier.name));
             break;
 
         case NODE_BINOP: {
@@ -80,7 +81,7 @@ void generate_statement(ASTNode *node){
 
         case NODE_ASSIGN: {
             write_indent();
-            fprintf(output_file, "int %s = ", node->data.assign.name);
+            fprintf(output_file, "int %s = ", get_or_create_mutated_name(node->data.assign.name));
             generate_expr(node->data.assign.expr);
             fprintf(output_file, ";\n");
             break;
@@ -105,9 +106,9 @@ void generate_statement(ASTNode *node){
 
         case NODE_INPUT: {
             write_indent();
-            fprintf(output_file, "int %s;\n", node->data.input.name);
+            fprintf(output_file, "int %s;\n", get_or_create_mutated_name(node->data.input.name));
             write_indent();
-            fprintf(output_file, "scanf(\"%%d\", &%s);\n", node->data.input.name);
+            fprintf(output_file, "scanf(\"%%d\", &%s);\n", get_or_create_mutated_name(node->data.input.name));
             break;
         }
 
@@ -152,9 +153,9 @@ void generate_statement(ASTNode *node){
             fprintf(output_file, "for (");
 
             if(node -> data.for_stmt.init){
-                ASTNode *init = node->data.for_stmt.init;
-                fprintf(output_file, "int %s = ", init->data.assign.name);
-                generate_expr(init->data.assign.expr);
+            ASTNode *init = node->data.for_stmt.init;
+            fprintf(output_file, "int %s = ", get_or_create_mutated_name(init->data.assign.name));
+            generate_expr(init->data.assign.expr);
             }
 
             fprintf(output_file, "; ");
@@ -162,9 +163,9 @@ void generate_statement(ASTNode *node){
             fprintf(output_file, "; ");
 
             if (node->data.for_stmt.update) {
-                ASTNode *update = node->data.for_stmt.update;
-                fprintf(output_file, "%s = ", update->data.assign.name);
-                generate_expr(update->data.assign.expr);
+            ASTNode *update = node->data.for_stmt.update;
+            fprintf(output_file, "%s = ", get_or_create_mutated_name(update->data.assign.name));
+            generate_expr(update->data.assign.expr);
             }
 
             fprintf(output_file, ") {\n");
@@ -189,11 +190,13 @@ void generate_statement(ASTNode *node){
         
         case NODE_STATEMENT_LIST:
             if (node->data.statement_list.statement) {
+            if (rand() % 4 == 0)
+                inject_junk_code(output_file);
                 generate_statement(node->data.statement_list.statement);
             }
-            if (node->data.statement_list.next) {
-                generate_statement(node->data.statement_list.next);
-            }
+            if (node->data.statement_list.next) 
+                 generate_statement(node->data.statement_list.next);
+            
             break;
 
 

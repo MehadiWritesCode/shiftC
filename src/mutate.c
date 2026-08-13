@@ -13,7 +13,7 @@ typedef struct {
 static MutationEntry *mutation_table = NULL;
 static int mutation_count = 0;
 static int mutation_capacity = 10;
-
+static int junk_counter = 0;
 //random value generator
 void init_mutator(){
     srand(time(NULL));
@@ -45,7 +45,7 @@ char* get_mutated_variable_name(const char *original_name){
         exit(1);
     }
     
-    snprintf(mutated_buffer,estimated_size,"%s_%03d_%s",prefixes[prefix_idx],rand()%10,original_name);
+    snprintf(mutated_buffer,estimated_size,"%s_%03d_%s",prefixes[prefix_idx],rand()%1000,original_name);
     return mutated_buffer;
 
 
@@ -79,7 +79,11 @@ char *get_or_create_mutated_name(const char *original_name){
 
 
 void inject_junk_code(FILE *output_file){
+
+      int id = junk_counter++;
       int r = rand() % 3;
+
+      fprintf(output_file,"     int result_%d = %d;\n",id,rand()%10);
 
       if(r == 0)
         fprintf(output_file,"    volatile int _junk_%d = %d + %d;\n",rand() % 100, rand() % 50, rand()%25);
@@ -87,7 +91,7 @@ void inject_junk_code(FILE *output_file){
       else{
         fprintf(output_file,"   for(int _dummy_%d = 0; _dummy_%d < 0; _dummy_%d++);\n",rand() % 100,rand() % 100, rand()%100);
         fprintf(output_file,"   {\n");
-        fprintf(output_file,"       if(result != %d || result != %d || result != %d){\n",rand() % 100,rand() % 100, rand()%100);
+        fprintf(output_file,"       if(result_%d != %d || result_%d != %d || result_%d != %d){\n",id,rand() % 100,id,rand() % 100,id, rand()%100);
         fprintf(output_file,"           printf(\"you won\\n\");\n");
         fprintf(output_file,"          }\n");
         fprintf(output_file,"   }\n");
