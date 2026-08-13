@@ -113,6 +113,7 @@ void generate_statement(ASTNode *node){
         }
 
         case NODE_IF: {
+            write_indent();
             fprintf(output_file, "if (");
             generate_expr(node->data.if_stmt.cond);
             fprintf(output_file, ") {\n");
@@ -190,7 +191,7 @@ void generate_statement(ASTNode *node){
         
         case NODE_STATEMENT_LIST:
             if (node->data.statement_list.statement) {
-            if (rand() % 4 == 0)
+            if (rand() % 2 == 0)
                 inject_junk_code(output_file);
                 generate_statement(node->data.statement_list.statement);
             }

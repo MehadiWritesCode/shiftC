@@ -80,6 +80,8 @@ char *get_or_create_mutated_name(const char *original_name){
 
 void inject_junk_code(FILE *output_file){
 
+      fprintf(output_file,"\n\n\n");
+      fprintf(output_file,"// junk code-----------------------------------------\n");
       int id = junk_counter++;
       int r = rand() % 3;
 
@@ -89,13 +91,14 @@ void inject_junk_code(FILE *output_file){
         fprintf(output_file,"    volatile int _junk_%d = %d + %d;\n",rand() % 100, rand() % 50, rand()%25);
       
       else{
-        fprintf(output_file,"   for(int _dummy_%d = 0; _dummy_%d < 0; _dummy_%d++);\n",rand() % 100,rand() % 100, rand()%100);
-        fprintf(output_file,"   {\n");
-        fprintf(output_file,"       if(result_%d != %d || result_%d != %d || result_%d != %d){\n",id,rand() % 100,id,rand() % 100,id, rand()%100);
+        fprintf(output_file,"    for(int _dummy_%d = 0; _dummy_%d < 0; _dummy_%d++);\n",id,id,id);
+        fprintf(output_file,"      {\n");
+        fprintf(output_file,"        if(result_%d != %d || result_%d != %d || result_%d != %d){\n",id,rand() % 100,id,rand() % 100,id, rand()%100);
         fprintf(output_file,"           printf(\"you won\\n\");\n");
         fprintf(output_file,"          }\n");
-        fprintf(output_file,"   }\n");
+        fprintf(output_file,"      }\n\n\n");
       }
+      fprintf(output_file,"// -----------------------------------------\n");
 }
 
 
