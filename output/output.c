@@ -3,53 +3,60 @@
 
 int main() {
     printf("Enter a number : \n");
-    int zilla_136_x;
-    scanf("%d", &zilla_136_x);
-
-
-
-// junk code-----------------------------------------
-     int result_0 = 7;
-    volatile int _junk_80 = 10 + 4;
-// -----------------------------------------
+    int zilla_299_x;
+    scanf("%d", &zilla_299_x);
     printf("Enter another number : \n");
 
 
 
 // junk code-----------------------------------------
-     int result_1 = 8;
-    for(int _dummy_1 = 0; _dummy_1 < 0; _dummy_1++);
-      {
-        if(result_1 != 69 || result_1 != 86 || result_1 != 18){
-           printf("you won\n");
-          }
-      }
-
-
+     int result_0 = 6;
+    volatile int _junk_31 = 28 + 19;
 // -----------------------------------------
-    int batch_025_y;
-    scanf("%d", &batch_025_y);
-    if (((zilla_136_x % 2) == 0)) {
+    int mehedi_321_y;
+    scanf("%d", &mehedi_321_y);
+    if (((zilla_299_x % 2) == 0)) {
         printf("Even\n");
     }
-    for (int section_913_i = 1; (section_913_i < zilla_136_x); section_913_i = (section_913_i + 1)) {
-        if (((section_913_i % 2) == 0)) {
-            continue;
-        } else {
 
 
 
 // junk code-----------------------------------------
-     int result_2 = 2;
-    for(int _dummy_2 = 0; _dummy_2 < 0; _dummy_2++);
+     int result_1 = 6;
+    for(int _dummy_1 = 0; _dummy_1 < 0; _dummy_1++);
       {
-        if(result_2 != 30 || result_2 != 25 || result_2 != 24){
+        if(result_1 != 23 || result_1 != 15 || result_1 != 42){
            printf("you won\n");
           }
       }
 
 
 // -----------------------------------------
+    for (int zilla_021_i = 1; (zilla_021_i < zilla_299_x); zilla_021_i = (zilla_021_i + 1)) {
+
+
+
+// junk code-----------------------------------------
+     int result_2 = 7;
+    volatile int _junk_98 = 28 + 0;
+// -----------------------------------------
+        if (((zilla_021_i % 2) == 0)) {
+
+
+
+// junk code-----------------------------------------
+     int result_3 = 7;
+    for(int _dummy_3 = 0; _dummy_3 < 0; _dummy_3++);
+      {
+        if(result_3 != 96 || result_3 != 11 || result_3 != 6){
+           printf("you won\n");
+          }
+      }
+
+
+// -----------------------------------------
+            continue;
+        } else {
             printf("Odd number\n");
         }
     }
