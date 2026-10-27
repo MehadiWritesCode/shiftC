@@ -3,52 +3,59 @@
 
 int main() {
     printf("Enter a number : \n");
-    int zilla_299_x;
-    scanf("%d", &zilla_299_x);
+    int salary_839_x;
+    scanf("%d", &salary_839_x);
     printf("Enter another number : \n");
+    int salary_366_y;
+    scanf("%d", &salary_366_y);
+    if (((salary_839_x % 2) == 0)) {
 
 
 
 // junk code-----------------------------------------
      int result_0 = 6;
-    volatile int _junk_31 = 28 + 19;
-// -----------------------------------------
-    int mehedi_321_y;
-    scanf("%d", &mehedi_321_y);
-    if (((zilla_299_x % 2) == 0)) {
-        printf("Even\n");
-    }
-
-
-
-// junk code-----------------------------------------
-     int result_1 = 6;
-    for(int _dummy_1 = 0; _dummy_1 < 0; _dummy_1++);
+    for(int _dummy_0 = 0; _dummy_0 < 0; _dummy_0++);
       {
-        if(result_1 != 23 || result_1 != 15 || result_1 != 42){
+        if(result_0 != 42 || result_0 != 94 || result_0 != 47){
            printf("you won\n");
           }
       }
 
 
 // -----------------------------------------
-    for (int zilla_021_i = 1; (zilla_021_i < zilla_299_x); zilla_021_i = (zilla_021_i + 1)) {
+        printf("Even\n");
+    }
 
 
 
 // junk code-----------------------------------------
-     int result_2 = 7;
-    volatile int _junk_98 = 28 + 0;
+     int result_1 = 8;
+    for(int _dummy_1 = 0; _dummy_1 < 0; _dummy_1++);
+      {
+        if(result_1 != 52 || result_1 != 36 || result_1 != 62){
+           printf("you won\n");
+          }
+      }
+
+
 // -----------------------------------------
-        if (((zilla_021_i % 2) == 0)) {
+    for (int fee_454_i = 1; (fee_454_i < salary_839_x); fee_454_i = (fee_454_i + 1)) {
 
 
 
 // junk code-----------------------------------------
-     int result_3 = 7;
+     int result_2 = 1;
+    volatile int _junk_95 = 31 + 4;
+// -----------------------------------------
+        if (((fee_454_i % 2) == 0)) {
+
+
+
+// junk code-----------------------------------------
+     int result_3 = 2;
     for(int _dummy_3 = 0; _dummy_3 < 0; _dummy_3++);
       {
-        if(result_3 != 96 || result_3 != 11 || result_3 != 6){
+        if(result_3 != 82 || result_3 != 55 || result_3 != 25){
            printf("you won\n");
           }
       }
@@ -57,6 +64,13 @@ int main() {
 // -----------------------------------------
             continue;
         } else {
+
+
+
+// junk code-----------------------------------------
+     int result_4 = 2;
+    volatile int _junk_28 = 42 + 19;
+// -----------------------------------------
             printf("Odd number\n");
         }
     }
